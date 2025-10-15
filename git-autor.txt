@@ -1,0 +1,4 @@
+Configuração de autor do git:
+Nome: Siddartha Gautama
+Email: kakashi945@gmail.com
+Data: 15/10/2025
