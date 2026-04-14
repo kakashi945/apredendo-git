@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SEEN — MatchSpot Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+
+    <main class="container">
+      <header class="hero card">
+        <img src="./assets/seen-logo.svg" alt="SEEN logo" class="logo" />
+        <div class="hero-copy">
+          <h1>Template oficial do app ligado à sua logomarca</h1>
+          <p>
+            Interface moderna, clean e pronta para validar o MVP completo:
+            check-in por QR + GPS, descoberta local, match e promoções da empresa parceira.
+          </p>
+          <div class="api-config">
+            <label for="apiUrl">Backend URL</label>
+            <input id="apiUrl" value="http://127.0.0.1:8000" />
+          </div>
+        </div>
+      </header>
+
+      <section class="panel-grid">
+        <article class="card">
+          <h2>👤 Criar perfil</h2>
+          <form id="userForm" class="stack">
+            <input name="name" placeholder="Nome" required />
+            <textarea name="bio" placeholder="Bio"></textarea>
+            <input name="sexuality" placeholder="Sexualidade" />
+            <input name="preferences" placeholder="Preferências" />
+            <input name="photos" placeholder="URLs fotos (vírgula)" />
+            <button type="submit">Salvar perfil</button>
+          </form>
+          <p id="userResult" class="result"></p>
+        </article>
+
+        <article class="card">
+          <h2>🏬 Local parceiro + QR</h2>
+          <form id="venueForm" class="stack">
+            <input name="partner_name" placeholder="Empresa parceira" required />
+            <input name="venue_name" placeholder="Nome do local" required />
+            <input name="latitude" type="number" step="any" placeholder="Latitude" required />
+            <input name="longitude" type="number" step="any" placeholder="Longitude" required />
+            <input name="radius_meters" type="number" placeholder="Raio (m)" value="150" required />
+            <button type="submit">Criar local</button>
+          </form>
+          <div class="inline-actions">
+            <input id="qrVenueId" type="number" placeholder="venue_id" />
+            <button id="generateQrBtn" type="button">Gerar QR token</button>
+          </div>
+          <p id="venueResult" class="result"></p>
+        </article>
+
+        <article class="card">
+          <h2>📍 Check-in QR + GPS</h2>
+          <form id="checkinForm" class="stack">
+            <input name="user_id" type="number" placeholder="user_id" required />
+            <input name="qr_token" placeholder="QR token" required />
+            <input name="latitude" type="number" step="any" placeholder="Latitude atual" required />
+            <input name="longitude" type="number" step="any" placeholder="Longitude atual" required />
+            <button type="submit">Confirmar check-in</button>
+          </form>
+          <p id="checkinResult" class="result"></p>
+        </article>
+
+        <article class="card">
+          <h2>✨ Descoberta local</h2>
+          <div class="inline-actions columns-3">
+            <input id="discoverVenueId" type="number" placeholder="venue_id" />
+            <input id="discoverUserId" type="number" placeholder="seu user_id" />
+            <button id="discoverBtn" type="button">Buscar perfis</button>
+          </div>
+          <div id="cards" class="cards"></div>
+          <p id="discoverResult" class="result"></p>
+        </article>
+
+        <article class="card">
+          <h2>💘 Swipe + Match</h2>
+          <form id="swipeForm" class="stack">
+            <input name="user_id" type="number" placeholder="seu user_id" required />
+            <input name="target_user_id" type="number" placeholder="target_user_id" required />
+            <input name="venue_id" type="number" placeholder="venue_id" required />
+            <select name="direction">
+              <option value="like">like</option>
+              <option value="pass">pass</option>
+            </select>
+            <button type="submit">Enviar swipe</button>
+          </form>
+          <p id="swipeResult" class="result"></p>
+        </article>
+
+        <article class="card">
+          <h2>📣 Painel parceiro (promoção)</h2>
+          <form id="partnerMsgForm" class="stack">
+            <input name="venue_id" type="number" placeholder="venue_id" required />
+            <input name="match_id" type="number" placeholder="match_id" required />
+            <textarea name="content" placeholder="Mensagem promocional" required></textarea>
+            <button type="submit">Enviar promoção</button>
+          </form>
+          <p id="partnerResult" class="result"></p>
+        </article>
+      </section>
+    </main>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
